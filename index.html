@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе «Маруся» — уютная русская кухня в Смоленске</title>
+<meta name="description" content="Кафе «Маруся» в Смоленске: аутентичный интерьер в русско-народном стиле, домашняя кухня, завтраки, борщ по-смоленски, драники и блины. ул. Пржевальского, 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Yanone+Kaffeesatz:wght@600;700&family=Cormorant+SC:wght@700&family=Cormorant:wght@500;600&family=PT+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#24372a; --red-dark:#1e2b1e; --gold:#d9b46c; --gold-soft:#f0d89c;
+    --milk:#f6f0e4; --cream:#e4d6bd; --ink:#2e2218; --green:#24372a; --wood:#876647;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lora',Georgia,serif;color:var(--ink);background:var(--milk);line-height:1.65}
+  h1,h2,.logo{font-family:'Yanone Kaffeesatz','Arial Narrow',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* Орнаментальные полосы */
+  .ornament{height:28px;background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Crect width='56' height='28' fill='%2324372a'/%3E%3Cpath d='M0 14 L14 2 L28 14 L14 26Z' fill='%23d9b46c'/%3E%3Cpath d='M28 14 L42 2 L56 14 L42 26Z' fill='%23f0d89c'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%2324372a'/%3E%3Ccircle cx='42' cy='14' r='4' fill='%2324372a'/%3E%3C/svg%3E") repeat-x}
+  .divider{display:flex;justify-content:center;margin:1rem 0 2rem}
+  .divider svg{width:180px;height:30px}
+
+  /* Шапка */
+  header{position:sticky;top:0;z-index:50;background:rgba(30,43,30,.96);color:var(--milk);backdrop-filter:blur(4px)}
+  .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+  .logo{font-size:1.7rem;color:var(--gold-soft);text-decoration:none}
+  .nav ul{display:flex;gap:1.4rem;list-style:none}
+  .nav a{text-decoration:none;font-size:.98rem}
+  .nav a:hover{color:var(--gold-soft)}
+  @media (max-width:560px){.nav-right{gap:.8rem;font-size:.85rem}}
+  .nav-left{display:flex;align-items:center;gap:1rem}
+  .nav-right{display:flex;align-items:center;gap:1.4rem}
+  .nav-phone{white-space:nowrap}
+  .map-btn{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;white-space:nowrap}
+  .map-ico{width:1.05em;height:1.05em;background-color:currentColor;-webkit-mask:url("https://cdn-icons-png.flaticon.com/512/18/18641.png") center/contain no-repeat;mask:url("https://cdn-icons-png.flaticon.com/512/18/18641.png") center/contain no-repeat}
+  .burger{display:none;background:none;border:0;color:var(--milk);font-size:1.8rem;cursor:pointer}
+
+  /* Первый экран */
+  .hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;color:#1f3326;
+    background:#f3ecdc;overflow:hidden;padding:13rem 1.2rem 13rem}
+  .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%231f3326' stroke-width='4'%3E%3Cpath d='M18 4 L78 60 M78 4 L18 60'/%3E%3Cpath d='M48 14 L66 32 L48 50 L30 32Z' fill='%23f3ecdc'/%3E%3Cpath d='M48 25 L55 32 L48 39 L41 32Z'/%3E%3Cpath d='M0 22 L10 32 L0 42 M96 22 L86 32 L96 42'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/96px 64px}
+  .hero::before{top:clamp(1.5rem,5vh,3rem)}
+  .hero::after{bottom:clamp(1.5rem,5vh,3rem)}
+  .hero .sprig{position:absolute;width:clamp(90px,13vw,170px);height:auto;fill:none;stroke:#1f3326;stroke-width:1.6;stroke-linecap:round;z-index:1}
+  .hero .sprig.s1{width:clamp(70px,8vw,110px);top:calc(clamp(1.5rem,5vh,3rem) + 64px + 2.5rem);left:14%;transform:rotate(30deg)}
+  .hero .sprig.s2{left:-1%;top:50%;margin-top:-90px;transform:rotate(55deg)}
+  .hero .sprig.s3{right:-1%;top:50%;margin-top:-90px;transform:scaleX(-1) rotate(55deg)}
+  .hero .sprig.s4{width:clamp(70px,8vw,110px);bottom:calc(clamp(1.5rem,5vh,3rem) + 64px + 2.5rem);right:14%;transform:rotate(-150deg)}
+  .hero-inner{position:relative;z-index:2;max-width:860px}
+  .hero h1{font-family:'Cormorant SC','Times New Roman',serif;font-weight:700;font-size:clamp(3.6rem,12vw,8rem);color:#1f3326;line-height:1;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.35em}
+  .hero h1 .dot{width:.11em;height:.11em;border-radius:50%;background:#1f3326;flex:none}
+  .hero .slogan{font-family:'PT Sans',Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.1rem,2.6vw,1.75rem);color:#1f3326;margin:.6rem 0 0;font-style:normal;text-shadow:none}
+  .hero .btn-gold{background:#1f3326;color:#f3ecdc;border-color:#1f3326}
+  .hero .btn-line{color:#1f3326;border-color:#1f3326}
+  .hero .btn-line:hover{background:#1f3326;color:#f3ecdc}
+  .slogan{font-size:clamp(1.2rem,3vw,1.7rem);font-style:italic;margin:1.6rem auto 2.2rem;color:var(--milk);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:.85rem 1.8rem;border-radius:40px;text-decoration:none;font-weight:600;transition:.2s;border:2px solid var(--gold);cursor:pointer;font-family:inherit;font-size:1rem}
+  .btn-gold{background:var(--gold-soft);color:var(--red-dark);border-color:var(--gold-soft)}
+  .btn-gold:hover{background:#fff3d2}
+  .btn-line{color:var(--milk);background:transparent}
+  .btn-line:hover{background:rgba(255,255,255,.1)}
+
+  section{padding:5rem 1.2rem}
+  .wrap{max-width:1150px;margin:auto}
+  .title{text-align:center;color:var(--red);font-size:clamp(2rem,5vw,2.8rem)}
+  #menu .title,.reviews .title{font-family:'Cormorant SC','Times New Roman',serif;font-weight:700;color:#1f3326;font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:.05em;text-transform:uppercase}
+  .subtitle{text-align:center;max-width:640px;margin:0 auto 2.5rem;color:#5e4e3c}
+
+  /* О нас */
+  #about .wrap{max-width:1250px}
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+  .about-text{margin-left:-1.5rem}
+  .about-text .title{font-family:'Cormorant SC','Times New Roman',serif;font-weight:700;color:#1f3326;font-size:clamp(2.6rem,6vw,3.8rem);letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin-bottom:1rem}
+  .about-text p{margin-bottom:1rem;font-family:'Cormorant','Times New Roman',serif;font-weight:500;font-size:1.32rem;line-height:1.6;color:#1f3326}
+  .about-art{justify-self:end;width:min(100%,460px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:6px solid #1f3326;box-shadow:0 20px 40px rgba(30,43,30,.25);background:#e4d6bd}
+  .about-art img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;image-rendering:high-quality;filter:contrast(1.08) saturate(1.12) brightness(1.03)}
+
+  /* Меню */
+  .menu{position:relative;background:#f3ecdc;padding:calc(64px + 5rem) 1.2rem 5rem}
+  .menu::before{content:"";position:absolute;left:0;right:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%231f3326' stroke-width='4'%3E%3Cpath d='M18 4 L78 60 M78 4 L18 60'/%3E%3Cpath d='M48 14 L66 32 L48 50 L30 32Z' fill='%23f3ecdc'/%3E%3Cpath d='M48 25 L55 32 L48 39 L41 32Z'/%3E%3Cpath d='M0 22 L10 32 L0 42 M96 22 L86 32 L96 42'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/96px 64px}
+  .menu::before{top:1.5rem}
+  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .tab{padding:.55rem 1.3rem;border-radius:30px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer;font-family:inherit;font-size:1rem}
+  .tab.active,.tab:hover{background:var(--red);color:var(--milk)}
+  .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+  .dish{background:var(--milk);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #d8c7a8;transition:.2s}
+  .dish:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(30,43,30,.12)}
+  .dish img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:var(--cream)}
+  .dish-body{padding:1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+  .dish h3{font-size:1.08rem;font-weight:600;line-height:1.3}
+  .dish p{color:#6b5a46;font-size:.92rem;flex:1}
+  .meta{margin-top:.3rem}
+  .price{color:var(--red);font-weight:600;font-size:1.1rem}
+  .weight{color:#6b5a46;font-size:.92rem}
+  .dish.hidden{display:none}
+
+  /* Окно блюда */
+  .dish{cursor:pointer}
+  .dish:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(20,26,18,.72);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .modal.open{opacity:1;visibility:visible}
+  .modal-box{position:relative;background:var(--milk);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 25px 60px rgba(0,0,0,.45);transform:scale(.92);transition:transform .25s}
+  .modal.open .modal-box{transform:scale(1)}
+  .modal-box img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream)}
+  .modal-body{padding:1.4rem 1.6rem 1.8rem}
+  .modal-body h3{font-family:'Yanone Kaffeesatz','Arial Narrow',sans-serif;font-size:2rem;letter-spacing:.03em;color:var(--red);line-height:1.15;margin-bottom:.6rem}
+  .modal-body .label{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--wood);font-weight:600}
+  .modal-body p{color:var(--ink);margin:.2rem 0 1rem}
+  .modal-meta{display:flex;gap:1.5rem;align-items:baseline;border-top:1px solid #d8c7a8;padding-top:1rem}
+  .modal-meta .price{font-size:1.5rem}
+  .modal-close{position:absolute;top:.7rem;right:.7rem;width:42px;height:42px;border-radius:50%;border:0;background:rgba(30,43,30,.85);color:var(--gold-soft);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .modal-close:hover{background:var(--red-dark)}
+  body.no-scroll{overflow:hidden}
+  .menu-note{text-align:center;margin-top:1.5rem;font-size:.92rem;color:#6b5a46}
+
+  /* Атмосфера */
+
+  /* Галерея-заглушки */
+
+  /* Отзывы */
+  .reviews{position:relative;background:#f3ecdc;color:#1f3326;padding:calc(64px + 5rem) 1.2rem}
+  .reviews::before,.reviews::after{content:"";position:absolute;left:0;right:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%231f3326' stroke-width='4'%3E%3Cpath d='M18 4 L78 60 M78 4 L18 60'/%3E%3Cpath d='M48 14 L66 32 L48 50 L30 32Z' fill='%23f3ecdc'/%3E%3Cpath d='M48 25 L55 32 L48 39 L41 32Z'/%3E%3Cpath d='M0 22 L10 32 L0 42 M96 22 L86 32 L96 42'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/96px 64px}
+  .reviews::before{top:1.5rem}
+  .reviews::after{bottom:1.5rem}
+  .reviews .subtitle{color:#4a5a45}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .rev{background:#fbf7ee;border:1px solid rgba(31,51,38,.35);border-radius:16px;padding:1.5rem}
+  .stars{color:#b8892f;letter-spacing:2px;margin-bottom:.6rem}
+  .rev p{font-style:italic;margin-bottom:.8rem}
+  .rev b{color:#1f3326}
+
+  /* Бронь и контакты */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+  .card{background:var(--cream);border-radius:18px;padding:2rem;border-top:6px solid var(--red)}
+  .card h3{color:var(--red);font-size:1.4rem;margin-bottom:1rem}
+  .info p{margin-bottom:.8rem}
+  form{display:grid;gap:.9rem}
+  label{font-size:.92rem;font-weight:600}
+  input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid #cdb994;background:var(--milk);font-family:inherit;font-size:1rem}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .err{color:var(--red);font-size:.85rem;min-height:1em}
+  .ok{display:none;background:var(--green);color:#fff;padding:1rem;border-radius:10px}
+  .btn-red{background:var(--red);color:var(--milk);border-color:var(--red)}
+  .btn-red:hover{background:var(--red-dark)}
+  .map{margin-top:2rem;border-radius:18px;overflow:hidden;border:4px solid var(--gold);height:380px}
+  .map iframe{width:100%;height:100%;border:0}
+
+  footer{background:var(--ink);color:#fff;text-align:center;padding:2rem 1rem;font-size:.92rem}
+  footer .logo{display:block;font-family:'Cormorant SC','Times New Roman',serif;font-weight:700;font-size:2.6rem;color:#fff;letter-spacing:.06em;margin-bottom:.4rem}
+
+  .reveal{opacity:0;transform:translateY(25px);transition:.7s}
+  .reveal.show{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr}
+      .rev-grid{grid-template-columns:1fr}
+    .about-art{max-width:340px;margin:auto;justify-self:center}
+    .about-text{margin-left:0}
+  }
+  @media (max-width:720px){
+    .burger{display:block}
+    .nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--red-dark);padding:1rem 1.2rem;gap:.9rem;display:none}
+    .nav ul.open{display:flex}
+      .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Основное меню">
+    <div class="nav-left">
+      <button class="burger" aria-label="Открыть меню" id="burger">☰</button>
+      <ul id="menuList">
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+79107283033">+7 (910) 728-30-33</a>
+      <a class="map-btn" href="https://yandex.ru/maps/org/marusya/1397952001/?ll=32.048144%2C54.784354&z=16" target="_blank" rel="noopener">Мы на Карте<span class="map-ico" aria-hidden="true"></span></a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <svg class="sprig s1" viewBox="0 0 160 200" aria-hidden="true"><path d="M10 190 C60 140 110 80 150 10"/><path d="M40 160 C20 130 25 105 45 95 C60 115 58 140 40 160Z"/><path d="M40 160 C70 165 95 150 100 130 C78 125 55 138 40 160Z"/><path d="M70 125 C50 95 55 70 75 60 C90 80 88 105 70 125Z"/><path d="M70 125 C100 128 122 112 127 92 C105 88 82 102 70 125Z"/><path d="M100 88 C85 60 92 38 112 30 C124 50 120 72 100 88Z"/><path d="M100 88 C128 88 146 72 150 52 C128 50 108 64 100 88Z"/><path d="M128 48 C120 28 128 14 150 10 C152 28 144 42 128 48Z"/></svg><svg class="sprig s2" viewBox="0 0 160 200" aria-hidden="true"><path d="M10 190 C60 140 110 80 150 10"/><path d="M40 160 C20 130 25 105 45 95 C60 115 58 140 40 160Z"/><path d="M40 160 C70 165 95 150 100 130 C78 125 55 138 40 160Z"/><path d="M70 125 C50 95 55 70 75 60 C90 80 88 105 70 125Z"/><path d="M70 125 C100 128 122 112 127 92 C105 88 82 102 70 125Z"/><path d="M100 88 C85 60 92 38 112 30 C124 50 120 72 100 88Z"/><path d="M100 88 C128 88 146 72 150 52 C128 50 108 64 100 88Z"/><path d="M128 48 C120 28 128 14 150 10 C152 28 144 42 128 48Z"/></svg><svg class="sprig s3" viewBox="0 0 160 200" aria-hidden="true"><path d="M10 190 C60 140 110 80 150 10"/><path d="M40 160 C20 130 25 105 45 95 C60 115 58 140 40 160Z"/><path d="M40 160 C70 165 95 150 100 130 C78 125 55 138 40 160Z"/><path d="M70 125 C50 95 55 70 75 60 C90 80 88 105 70 125Z"/><path d="M70 125 C100 128 122 112 127 92 C105 88 82 102 70 125Z"/><path d="M100 88 C85 60 92 38 112 30 C124 50 120 72 100 88Z"/><path d="M100 88 C128 88 146 72 150 52 C128 50 108 64 100 88Z"/><path d="M128 48 C120 28 128 14 150 10 C152 28 144 42 128 48Z"/></svg><svg class="sprig s4" viewBox="0 0 160 200" aria-hidden="true"><path d="M10 190 C60 140 110 80 150 10"/><path d="M40 160 C20 130 25 105 45 95 C60 115 58 140 40 160Z"/><path d="M40 160 C70 165 95 150 100 130 C78 125 55 138 40 160Z"/><path d="M70 125 C50 95 55 70 75 60 C90 80 88 105 70 125Z"/><path d="M70 125 C100 128 122 112 127 92 C105 88 82 102 70 125Z"/><path d="M100 88 C85 60 92 38 112 30 C124 50 120 72 100 88Z"/><path d="M100 88 C128 88 146 72 150 52 C128 50 108 64 100 88Z"/><path d="M128 48 C120 28 128 14 150 10 C152 28 144 42 128 48Z"/></svg>
+  <div class="hero-inner">
+    <h1 aria-label="Маруся"><span class="dot"></span>Маруся<span class="dot"></span></h1>
+    <p class="slogan">Вкусно каждый день</p>
+  </div>
+</section>
+<div class="ornament" aria-hidden="true"></div>
+
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div class="about-text">
+      <h2 class="title" style="text-align:left">Добро пожаловать в гости</h2>
+      <p>«Маруся» — это место, куда хочется возвращаться. Здесь каждая деталь интерьера сделана с любовью: народные орнаменты украшают стены и потолок, зеркала и дверцы старинных шкафов.</p>
+      <p>В зале негромко звучат мотивы русских народных песен. Обстановка располагает к долгим разговорам за чашкой чая, семейным ужинам и неспешным завтракам.</p>
+      <p>Мы готовим так, как готовят для своих: наваристый борщ по-смоленски, румяные драники, тонкие блины и сырники со сметаной. А ещё — свежие салаты, пасту и тако для тех, кто любит разнообразие.</p>
+    </div>
+    <div class="about-art"><img src="https://avatars.mds.yandex.net/get-altay/16309283/2a00000197c4de2a683f5d1cc19a68ee726e/XXXL" alt="Интерьер кафе «Маруся»" loading="lazy" width="960" height="1280"></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2 class="title">Меню</h2>
+    <div class="divider" aria-hidden="true"><svg viewBox="0 0 180 30"><path d="M0 15 H70 M110 15 H180" stroke="#d9b46c" stroke-width="2"/><path d="M90 3 L102 15 L90 27 L78 15Z" fill="#24372a"/><circle cx="90" cy="15" r="4" fill="#d9b46c"/></svg></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-cat="all">Всё</button>
+      <button class="tab" data-cat="breakfast">Завтраки</button>
+      <button class="tab" data-cat="hot">Горячее</button>
+      <button class="tab" data-cat="snack">Закуски</button>
+      <button class="tab" data-cat="soup">Супы</button>
+      <button class="tab" data-cat="salad">Салаты</button>
+      <button class="tab" data-cat="drink">Настойки</button>
+      <button class="tab" data-cat="dessert">Десерт</button>
+    </div>
+    <div class="dishes">
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/13852611/2a0000019b11fe51d00760aac47f8fd71362/XL" alt="Сытный завтрак" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Сытный завтрак</h3><p>Из двух яиц, с печёным картофелем, охотничьими колбасками, беконом и грибами. Подаётся с хрустящими тостами и деревенским соусом. Подача может отличаться от фото.</p><div class="meta"><b class="price">680 ₽</b><span class="weight"> · 470 г</span></div></div></article>
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/2733259/2a0000019b11eed4da072b804cb5c93a7196/XL" alt="Завтрак спортсмена" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Завтрак спортсмена</h3><p>Яйца на выбор (пашот, глазунья, скрамбл), тост, лосось, авокадо, сливочный мусс</p><div class="meta"><b class="price">790 ₽</b><span class="weight"> · 350 г</span></div></div></article>
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/2808945/2a0000019b1209fc2f67cb56e8b4aa4339c5/XL" alt="Овсянка, Сэр!" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Овсянка, Сэр!</h3><p>Овсянка на обычном молоке. Возможно исполнение на альтернативном молоке — 350 ₽. Добавить: орехи, мёд, вишнёвый соус — 90 ₽.</p><div class="meta"><b class="price">230 ₽</b><span class="weight"> · 280 г</span></div></div></article>
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/2805495/2a0000019b120d0648569439d80b6bdc4a3f/XL" alt="Сырники со сметаной" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Сырники со сметаной</h3><p>На выбор: вишнёвый соус / малиновый соус</p><div class="meta"><b class="price">470 ₽</b><span class="weight"> · 230 г</span></div></div></article>
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/13944716/2a0000019b120ed324054fe740ba6f33f46f/XL" alt="Блины со сливочным маслом" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Блины со сливочным маслом</h3><p>Добавить: сметану, мёд, вишнёвый соус, малиновый соус, топпинг на выбор — 90 ₽.</p><div class="meta"><b class="price">320 ₽</b><span class="weight"> · 90 г</span></div></div></article>
+      <article class="dish" data-cat="breakfast"><img src="https://avatars.mds.yandex.net/get-sprav-products/2893106/2a0000019b1211f5a6e604567ba04bc1988c/XL" alt="Блины с лососем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Блины с лососем</h3><p>С лососем и сливочным муссом</p><div class="meta"><b class="price">550 ₽</b><span class="weight"> · 230 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/13852611/2a0000019b1206ce6e146944429b9370d577/XL" alt="Драники с лососем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Драники с лососем</h3><p>2 яйца-пашот, микс-салат, сметана, лосось</p><div class="meta"><b class="price">680 ₽</b><span class="weight"> · 450 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/13852611/2a0000019b124ba4adbc73dfeefd199f11c6/XL" alt="Рубленые колбаски с картофелем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Рубленые колбаски с картофелем</h3><p>Микс салата, тёплый хлеб</p><div class="meta"><b class="price">780 ₽</b><span class="weight"> · 460 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019b124d62a10a7845806ce987e69f/XL" alt="Шашлык из куриного бедра" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Шашлык из куриного бедра</h3><p>Картофель печёный, жареный лук, тёплый хлеб, томатный соус</p><div class="meta"><b class="price">820 ₽</b><span class="weight"> · 410 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/4322053/2a0000019b124efb3dbad4f9e95b31f8b9b5/XL" alt="Свиные рёбра с печёным картофелем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Свиные рёбра с печёным картофелем</h3><p>Тёплый хлеб, лук маринованный, соус барбекю / соус кисло-сладкий</p><div class="meta"><b class="price">820 ₽</b><span class="weight"> · 520 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/2791887/2a0000019b12508ab9df618cc4735892e198/XL" alt="Пельмени свино-говяжьи" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Пельмени свино-говяжьи</h3><p>С топлёным маслом, сметаной и зеленью</p><div class="meta"><b class="price">520 ₽</b><span class="weight"> · 220 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/2733259/2a0000019b1253310ac5264abae71b48df41/XL" alt="Вареники с картофелем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Вареники с картофелем</h3><p>С жареным беконом, грибами, сметаной и зеленью</p><div class="meta"><b class="price">520 ₽</b><span class="weight"> · 270 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/2733259/2a0000019b1205cd2a1b25451dd541b8cb4c/XL" alt="Паста с грибами и курицей" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Паста с грибами и курицей</h3><p>В сливочном соусе, с травами</p><div class="meta"><b class="price">620 ₽</b><span class="weight"> · 350 г</span></div></div></article>
+      <article class="dish" data-cat="hot"><img src="https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019b12569062ca3ae85836c981c05e/XL" alt="Паста с гребешками и креветками" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Паста с гребешками и креветками</h3><p>В сливочно-чесночном соусе</p><div class="meta"><b class="price">890 ₽</b><span class="weight"> · 340 г</span></div></div></article>
+      <article class="dish" data-cat="snack"><img src="https://avatars.mds.yandex.net/get-sprav-products/2413620/2a0000019b11f8b41a7b1c66d40eca699e2c/XL" alt="Сморреброд с лососем" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Сморреброд с лососем</h3><p>С яйцом-пашот, микс-салатом, на ржаном тосте под медово-горчичным соусом</p><div class="meta"><b class="price">670 ₽</b><span class="weight"> · 280 г</span></div></div></article>
+      <article class="dish" data-cat="snack"><img src="https://avatars.mds.yandex.net/get-sprav-products/2790747/2a0000019b11f7020355b880c6e400ecea74/XL" alt="Сморреброд с беконом и курицей" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Сморреброд с беконом и курицей</h3><p>С яйцом-пашот, микс-салатом, на тосте под деревенской заправкой</p><div class="meta"><b class="price">520 ₽</b><span class="weight"> · 260 г</span></div></div></article>
+      <article class="dish" data-cat="snack"><img src="https://avatars.mds.yandex.net/get-sprav-products/13672565/2a0000019b11e8e65e18fac4a1096f736f09/XL" alt="Тако с креветками" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Тако с креветками</h3><p>Под острым мексиканским соусом с сыром «моцарелла», хрустящим луком фри и соусом «сальса»</p><div class="meta"><b class="price">760 ₽</b><span class="weight"> · 260 г</span></div></div></article>
+      <article class="dish" data-cat="snack"><img src="https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019b11e55e6af20b1134e742841d3f/XL" alt="Тако с куриным филе" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Тако с куриным филе</h3><p>Под острым мексиканским соусом с сыром «моцарелла», хрустящим луком фри и соусом «сальса»</p><div class="meta"><b class="price">730 ₽</b><span class="weight"> · 310 г</span></div></div></article>
+      <article class="dish" data-cat="soup"><img src="https://avatars.mds.yandex.net/get-sprav-products/17712810/2a0000019b1204b576db072ce012e5f98e5b/XL" alt="Борщ по-смоленски на говядине" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Борщ по-смоленски на говядине</h3><p>С домашним смальцем, маринованными огурцами, сметаной и бородинским хлебом</p><div class="meta"><b class="price">520 ₽</b><span class="weight"> · 550 г</span></div></div></article>
+      <article class="dish" data-cat="soup"><img src="https://avatars.mds.yandex.net/get-sprav-products/2791887/2a0000019b1245e2144bc6f7d0a4dad2b65e/XL" alt="Солянка сборная мясная" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Солянка сборная мясная</h3><p>С оливками, лимоном, сметаной, маринованными огурцами и пшеничными тостами с кунжутом</p><div class="meta"><b class="price">520 ₽</b><span class="weight"> · 490 г</span></div></div></article>
+      <article class="dish" data-cat="soup"><img src="https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019b1247e19dd2618e858f70ff42e8/XL" alt="Куриный бульон с лапшой" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Куриный бульон с лапшой</h3><p>Собственного производства, с пшеничными тостами</p><div class="meta"><b class="price">390 ₽</b><span class="weight"> · 390 г</span></div></div></article>
+      <article class="dish" data-cat="soup"><img src="https://avatars.mds.yandex.net/get-sprav-products/13852611/2a0000019b1249b9178b5f070d0977635ce5/XL" alt="Тыквенный суп" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Тыквенный суп</h3><p>Со сливочным муссом и беконом крипси</p><div class="meta"><b class="price">390 ₽</b></div></div></article>
+      <article class="dish" data-cat="salad"><img src="https://avatars.mds.yandex.net/get-sprav-products/13852611/2a0000019b11fd20266c6573e5927e877720/XL" alt="Салат с манго и креветками" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Салат с манго и креветками</h3><p>Микс салата, томаты, манго, арахис, сливочный мусс, хрустящая соломка, пряная заправка</p><div class="meta"><b class="price">790 ₽</b><span class="weight"> · 210 г</span></div></div></article>
+      <article class="dish" data-cat="salad"><img src="https://avatars.mds.yandex.net/get-sprav-products/2808945/2a0000019b11ff31c6d37c2ada02fc75c7ee/XL" alt="Салат цезарь с курицей" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Салат цезарь с курицей</h3><p>Подаётся с яйцом-пашот. Возможна подача с креветками.</p><div class="meta"><b class="price">650 ₽</b><span class="weight"> · 250 г</span></div></div></article>
+      <article class="dish" data-cat="salad"><img src="https://avatars.mds.yandex.net/get-sprav-products/2808945/2a0000019b11ff31c6d37c2ada02fc75c7ee/XL" alt="Тёплый салат" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Тёплый салат</h3><p>С куриной грудкой, орехово-сметанным кремом и соусом «сальса»</p><div class="meta"><b class="price">720 ₽</b><span class="weight"> · 260 г</span></div></div></article>
+      <article class="dish" data-cat="salad"><img src="https://avatars.mds.yandex.net/get-sprav-products/2791887/2a0000019b1215be02514ea9be467e5f56a6/XL" alt="Салат с беконом и авокадо" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Салат с беконом и авокадо</h3><p>Микс салата, сливочный мусс, томаты, тыквенные семечки, кунжут, авокадо, азиатская заправка и соус терияки</p><div class="meta"><b class="price">680 ₽</b><span class="weight"> · 190 г</span></div></div></article>
+      <article class="dish" data-cat="drink"><img src="https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019b125b32e8167e13d5ada4855ed7/XL" alt="Настойка клюквенная" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Настойка клюквенная</h3><p>Настойка собственного производства</p><div class="meta"><b class="price">250 ₽</b><span class="weight"> · 50 мл</span></div></div></article>
+      <article class="dish" data-cat="drink"><img src="https://avatars.mds.yandex.net/get-sprav-products/2893106/2a0000019b1260faa2760f171c26746c296a/XL" alt="Настойка чёрная смородина" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Настойка чёрная смородина</h3><p>Настойка собственного производства</p><div class="meta"><b class="price">250 ₽</b><span class="weight"> · 50 мл</span></div></div></article>
+      <article class="dish" data-cat="dessert"><img src="https://avatars.mds.yandex.net/get-sprav-products/13944716/2a0000019b126bc606192ef40cb74491288f/XL" alt="Меренговый десерт" loading="lazy" width="533" height="400"><div class="dish-body"><h3>Меренговый десерт</h3><p>На выбор: вишнёвый соус / малиновый соус</p><div class="meta"><b class="price">420 ₽</b><span class="weight"> · 100 г</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2 class="title">Что говорят гости</h2>
+    <div class="rev-grid reveal">
+      <div class="rev"><div class="stars">★★★★★</div><p>«Очень душевная обстановка, тепло встретила красивая и милая официантка… Быстрая и красивая подача. Обязательно приду сюда и не раз!»</p></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>«Очень уютное кафе, в которое мы зашли абсолютно случайно, и влюбились! После драников с лососем сразу заказали ещё одну порцию. От души рекомендуем!»</p></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p>«Заведение симпатичное, аккуратное, чистое. Задумка и само блюдо — сет драников с сёмгой — вкусное.»</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament" aria-hidden="true"></div>
+<footer>
+  <span class="logo">Маруся</span>
+  Кафе в русско-народном стиле · Смоленск, ул. Пржевальского, 2 · <a href="tel:+79107283033">+7 (910) 728-30-33</a><br>
+  <small>© 2026 Кафе «Маруся»</small>
+</footer>
+
+<div class="modal" id="dishModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-close" id="mClose" aria-label="Закрыть">&times;</button>
+    <img id="mImg" src="" alt="">
+    <div class="modal-body">
+      <h3 id="mTitle"></h3>
+      <div class="label">Состав</div>
+      <p id="mDesc"></p>
+      <div class="modal-meta"><b class="price" id="mPrice"></b><span class="weight" id="mWeight"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const burger=document.getElementById('burger'), list=document.getElementById('menuList');
+  burger.addEventListener('click',()=>list.classList.toggle('open'));
+  list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>list.classList.remove('open')));
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const c=t.dataset.cat;
+    document.querySelectorAll('.dish').forEach(d=>d.classList.toggle('hidden',c!=='all'&&d.dataset.cat!==c));
+  }));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const modal=document.getElementById('dishModal'), mImg=document.getElementById('mImg'),
+        mTitle=document.getElementById('mTitle'), mDesc=document.getElementById('mDesc'),
+        mPrice=document.getElementById('mPrice'), mWeight=document.getElementById('mWeight');
+  let lastDish=null;
+  function openDish(d){
+    const img=d.querySelector('img'), w=d.querySelector('.weight');
+    mImg.src=img.src.replace(/\/XL$/,'/XXL'); mImg.alt=img.alt;
+    mImg.onerror=()=>{mImg.onerror=null; mImg.src=img.src};
+    mTitle.textContent=d.querySelector('h3').textContent;
+    mDesc.textContent=d.querySelector('p').textContent;
+    mPrice.textContent=d.querySelector('.price').textContent;
+    mWeight.textContent=w?w.textContent.replace(/^\s*·\s*/,'Вес: '):'';
+    lastDish=d; modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll'); document.getElementById('mClose').focus();
+  }
+  function closeDish(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll'); if(lastDish) lastDish.focus();
+  }
+  document.querySelectorAll('.dish').forEach(d=>{
+    d.tabIndex=0; d.setAttribute('role','button');
+    d.addEventListener('click',()=>openDish(d));
+    d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDish(d)}});
+  });
+  document.getElementById('mClose').addEventListener('click',closeDish);
+  modal.addEventListener('click',e=>{if(e.target===modal) closeDish()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open')) closeDish()});
+</script>
+</body>
+</html>
